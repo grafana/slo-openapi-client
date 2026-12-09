@@ -30,6 +30,7 @@ docs/SloV00GrafanaQueries.md
 docs/SloV00Label.md
 docs/SloV00MaintenanceEvent.md
 docs/SloV00MetricDef.md
+docs/SloV00NotificationSettings.md
 docs/SloV00Objective.md
 docs/SloV00Query.md
 docs/SloV00RatioQuery.md
@@ -64,6 +65,7 @@ model_slo_v0_0_grafana_queries.go
 model_slo_v0_0_label.go
 model_slo_v0_0_maintenance_event.go
 model_slo_v0_0_metric_def.go
+model_slo_v0_0_notification_settings.go
 model_slo_v0_0_objective.go
 model_slo_v0_0_query.go
 model_slo_v0_0_ratio_query.go

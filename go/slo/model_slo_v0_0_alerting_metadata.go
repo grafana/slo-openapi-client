@@ -19,9 +19,10 @@ var _ MappedNullable = &SloV00AlertingMetadata{}
 
 // SloV00AlertingMetadata struct for SloV00AlertingMetadata
 type SloV00AlertingMetadata struct {
-	Annotations []SloV00Label           `json:"annotations,omitempty"`
-	Enrichments []SloV00AlertEnrichment `json:"enrichments,omitempty"`
-	Labels      []SloV00Label           `json:"labels,omitempty"`
+	Annotations          []SloV00Label               `json:"annotations,omitempty"`
+	Enrichments          []SloV00AlertEnrichment     `json:"enrichments,omitempty"`
+	Labels               []SloV00Label               `json:"labels,omitempty"`
+	NotificationSettings *SloV00NotificationSettings `json:"notificationSettings,omitempty"`
 }
 
 // NewSloV00AlertingMetadata instantiates a new SloV00AlertingMetadata object
@@ -137,6 +138,38 @@ func (o *SloV00AlertingMetadata) SetLabels(v []SloV00Label) {
 	o.Labels = v
 }
 
+// GetNotificationSettings returns the NotificationSettings field value if set, zero value otherwise.
+func (o *SloV00AlertingMetadata) GetNotificationSettings() SloV00NotificationSettings {
+	if o == nil || IsNil(o.NotificationSettings) {
+		var ret SloV00NotificationSettings
+		return ret
+	}
+	return *o.NotificationSettings
+}
+
+// GetNotificationSettingsOk returns a tuple with the NotificationSettings field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SloV00AlertingMetadata) GetNotificationSettingsOk() (*SloV00NotificationSettings, bool) {
+	if o == nil || IsNil(o.NotificationSettings) {
+		return nil, false
+	}
+	return o.NotificationSettings, true
+}
+
+// HasNotificationSettings returns a boolean if a field has been set.
+func (o *SloV00AlertingMetadata) HasNotificationSettings() bool {
+	if o != nil && !IsNil(o.NotificationSettings) {
+		return true
+	}
+
+	return false
+}
+
+// SetNotificationSettings gets a reference to the given SloV00NotificationSettings and assigns it to the NotificationSettings field.
+func (o *SloV00AlertingMetadata) SetNotificationSettings(v SloV00NotificationSettings) {
+	o.NotificationSettings = &v
+}
+
 func (o SloV00AlertingMetadata) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -155,6 +188,9 @@ func (o SloV00AlertingMetadata) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Labels) {
 		toSerialize["labels"] = o.Labels
+	}
+	if !IsNil(o.NotificationSettings) {
+		toSerialize["notificationSettings"] = o.NotificationSettings
 	}
 	return toSerialize, nil
 }
