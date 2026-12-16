@@ -20,6 +20,7 @@ var _ MappedNullable = &ReportV1ReportSlo{}
 
 // ReportV1ReportSlo struct for ReportV1ReportSlo
 type ReportV1ReportSlo struct {
+	// The SLO Uuid for retrieving a SLO object & SLI queries
 	SloUuid string `json:"sloUuid"`
 }
 

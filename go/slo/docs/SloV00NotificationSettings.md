@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ContactPoint** | Pointer to **string** |  | [optional] 
-**Policy** | Pointer to **string** |  | [optional] 
+**ContactPoint** | Pointer to **string** | The contact point that notifications for this burn rate alert are sent to. Mutually exclusive with \&quot;policy\&quot;. | [optional] 
+**Policy** | Pointer to **string** | The name of the notification policy to route notifications that match this burn rate alert through. Mutually exclusive with \&quot;contactPoint\&quot;. If both contactPoint and policy are unset, the default notification policy is used. | [optional] 
 
 ## Methods
 

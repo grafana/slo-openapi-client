@@ -20,8 +20,9 @@ var _ MappedNullable = &SloV00FailureRatioQuery{}
 
 // SloV00FailureRatioQuery struct for SloV00FailureRatioQuery
 type SloV00FailureRatioQuery struct {
-	FailureMetric       SloV00MetricDef `json:"failureMetric"`
-	GroupByLabels       []string        `json:"groupByLabels,omitempty"`
+	FailureMetric SloV00MetricDef `json:"failureMetric"`
+	GroupByLabels []string        `json:"groupByLabels,omitempty"`
+	// datasourceUid the SLI query runs against, when unset fallback to `spec.destinationDatasource.uid`
 	SourceDatasourceUid *string         `json:"sourceDatasourceUid,omitempty"`
 	TotalMetric         SloV00MetricDef `json:"totalMetric"`
 }

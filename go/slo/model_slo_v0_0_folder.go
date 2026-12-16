@@ -19,6 +19,7 @@ var _ MappedNullable = &SloV00Folder{}
 
 // SloV00Folder struct for SloV00Folder
 type SloV00Folder struct {
+	// optional field - UID of the folder the SLO is associated to
 	Uid *string `json:"uid,omitempty"`
 }
 

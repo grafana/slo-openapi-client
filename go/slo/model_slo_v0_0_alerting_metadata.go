@@ -19,9 +19,11 @@ var _ MappedNullable = &SloV00AlertingMetadata{}
 
 // SloV00AlertingMetadata struct for SloV00AlertingMetadata
 type SloV00AlertingMetadata struct {
-	Annotations          []SloV00Label               `json:"annotations,omitempty"`
-	Enrichments          []SloV00AlertEnrichment     `json:"enrichments,omitempty"`
-	Labels               []SloV00Label               `json:"labels,omitempty"`
+	Annotations []SloV00Label `json:"annotations,omitempty"`
+	// Enrichments to apply when this burn rate alert fires.
+	Enrichments []SloV00AlertEnrichment `json:"enrichments,omitempty"`
+	Labels      []SloV00Label           `json:"labels,omitempty"`
+	// Where notifications for this burn rate alert are sent. Only applied when the Grafana instance's alertingSystem is \"grafana\".
 	NotificationSettings *SloV00NotificationSettings `json:"notificationSettings,omitempty"`
 }
 

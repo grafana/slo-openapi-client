@@ -20,9 +20,12 @@ var _ MappedNullable = &SloV00MaintenanceEvent{}
 
 // SloV00MaintenanceEvent struct for SloV00MaintenanceEvent
 type SloV00MaintenanceEvent struct {
-	EndTimeIso8601   *string `json:"endTimeIso8601,omitempty"`
-	Name             string  `json:"name"`
-	StartTimeIso8601 string  `json:"startTimeIso8601"`
+	// End of the maintenance window, RFC 3339 / ISO 8601. Absent for open-ended windows.
+	EndTimeIso8601 *string `json:"endTimeIso8601,omitempty"`
+	// Name of the MaintenanceEvent resource that targets this SLO.
+	Name string `json:"name"`
+	// Start of the maintenance window, RFC 3339 / ISO 8601.
+	StartTimeIso8601 string `json:"startTimeIso8601"`
 }
 
 type _SloV00MaintenanceEvent SloV00MaintenanceEvent

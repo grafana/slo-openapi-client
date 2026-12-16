@@ -20,18 +20,29 @@ var _ MappedNullable = &SloV00Slo{}
 
 // SloV00Slo struct for SloV00Slo
 type SloV00Slo struct {
-	Alerting              *SloV00Alerting              `json:"alerting,omitempty"`
-	CustomDashboardUid    *string                      `json:"customDashboardUid,omitempty"`
-	Description           string                       `json:"description"`
+	// Configures the alerting rules that will be generated for each time window associated with the SLO. Grafana SLOs can generate alerts when the short-term error budget burn is very high, the long-term error budget burn rate is high, or when the remaining error budget is below a certain threshold.
+	Alerting *SloV00Alerting `json:"alerting,omitempty"`
+	// An optional dashboard UID that overrides the generated dashboard link. When set, this UID is used instead of the default generated SLO dashboard for alert annotations, the info recording-rule label, and the API/UI dashboard link.
+	CustomDashboardUid *string `json:"customDashboardUid,omitempty"`
+	// is a free-text field that can provide more context to an SLO. It is shown on SLO drill-down dashboards and in hover text on the SLO summary dashboard.
+	Description string `json:"description"`
+	// The datasource where recorded metrics will be stored. For a Mimir or other ruler-api implementing datasource, this is also the source of the metrics. For a `grafanaQueries` query, this should be set to `grafanacloud-prom`
 	DestinationDatasource *SloV00DestinationDatasource `json:"destinationDatasource,omitempty"`
 	Folder                *SloV00Folder                `json:"folder,omitempty"`
-	Labels                []SloV00Label                `json:"labels,omitempty"`
-	Name                  string                       `json:"name"`
-	Objectives            []SloV00Objective            `json:"objectives"`
-	Query                 SloV00Query                  `json:"query"`
-	ReadOnly              *SloV00ReadOnly              `json:"readOnly,omitempty"`
-	SearchExpression      *string                      `json:"searchExpression,omitempty"`
-	Uuid                  string                       `json:"uuid"`
+	// Any additional labels that will be attached to all metrics generated from the query. These labels are useful for grouping SLOs in dashboard views that you create by hand. The key must match the prometheus label requirements regex: \"^[a-zA-Z_][a-zA-Z0-9_]*$\"
+	Labels []SloV00Label `json:"labels,omitempty"`
+	// should be a short description of your indicator. Consider names like \"API Availability\"
+	Name string `json:"name"`
+	// You can have multiple time windows and objectives associated with an SLO. Over each rolling time window, the remaining error budget will be calculated, and separate alerts can be generated for each time window based on the SLO burn rate or remaining error budget.
+	Objectives []SloV00Objective `json:"objectives"`
+	// describes the indicator that will be measured against the objective. The main query types are: 1. Ratio Queries provide a successMetric and totalMetric whose ratio is the SLI. 2. Threshold Queries provide a thresholdMetric and a threshold. The    SLI is the boolean result of evaluating the threshold. 3. Freeform Queries supply a single freeFormQuery string that is    evaluated to produce the SLI output. The value should range between 0    and 1.0. Freeform queries should include a time variable named    either `$__rate_interval`,`$__interval` or `$__range`. This will be used by the    tool to evaluate the burn rate of an SLO over various time    windows. Queries that don't include this interval will have    sensitive and imprecise alerting. Additionally, \"groupByLabels\" are used in ratio and threshold queries to define how to group series for evaluation. They are discarded for freeform queries.
+	Query SloV00Query `json:"query"`
+	// Contains fields that are read-only and can't be set by the user.
+	ReadOnly *SloV00ReadOnly `json:"readOnly,omitempty"`
+	// A Knowledge Graph search expression, scoping this SLO to the set of entities that match it. When set, the SLO list and performance pages offer a link into the Asserts RCA workbench, and the generated burn-rate alert rules carry a workbench_troubleshoot_url annotation pointing at the same view. Must be non-empty if set.
+	SearchExpression *string `json:"searchExpression,omitempty"`
+	// A unique, random identifier. This value will also be the name of the resource stored in the API server. Must be set for a PUT.
+	Uuid string `json:"uuid"`
 }
 
 type _SloV00Slo SloV00Slo

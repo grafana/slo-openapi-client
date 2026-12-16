@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Value** | **float64** |  | 
-**Window** | **string** |  | 
+**Value** | **float64** | is a value between 0 and 1 if the value of the query&#39;s output is above the objective, the SLO is met. | 
+**Window** | **string** | is a Prometheus-parsable time duration string like 24h, 60m. This is the time window the objective is measured over. | 
 
 ## Methods
 

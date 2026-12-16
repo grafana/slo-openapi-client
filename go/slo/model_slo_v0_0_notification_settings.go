@@ -19,8 +19,10 @@ var _ MappedNullable = &SloV00NotificationSettings{}
 
 // SloV00NotificationSettings struct for SloV00NotificationSettings
 type SloV00NotificationSettings struct {
+	// The contact point that notifications for this burn rate alert are sent to. Mutually exclusive with \"policy\".
 	ContactPoint *string `json:"contactPoint,omitempty"`
-	Policy       *string `json:"policy,omitempty"`
+	// The name of the notification policy to route notifications that match this burn rate alert through. Mutually exclusive with \"contactPoint\". If both contactPoint and policy are unset, the default notification policy is used.
+	Policy *string `json:"policy,omitempty"`
 }
 
 // NewSloV00NotificationSettings instantiates a new SloV00NotificationSettings object

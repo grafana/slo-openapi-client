@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Type** | Pointer to **string** |  | [optional] 
-**Uid** | Pointer to **string** |  | [optional] 
+**Type** | Pointer to **string** | type of the datasource, if not present should default to mimir | [optional] 
+**Uid** | Pointer to **string** | UID of the datasource, if not present should default to the plugin&#39;s configured default datasource | [optional] 
 
 ## Methods
 

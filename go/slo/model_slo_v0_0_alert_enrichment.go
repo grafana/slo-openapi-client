@@ -20,6 +20,7 @@ var _ MappedNullable = &SloV00AlertEnrichment{}
 
 // SloV00AlertEnrichment struct for SloV00AlertEnrichment
 type SloV00AlertEnrichment struct {
+	// The type of enrichment to apply when the alert fires.
 	Type string `json:"type"`
 }
 

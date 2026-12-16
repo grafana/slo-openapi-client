@@ -4,12 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Description** | **string** |  | 
-**Labels** | Pointer to [**[]ReportV1Label**](ReportV1Label.md) |  | [optional] 
-**Name** | **string** |  | 
-**ReportDefinition** | [**ReportV1ReportDefinitionSloList**](ReportV1ReportDefinitionSloList.md) |  | 
+**Description** | **string** | is a free-text field that can provide more context to a Report. It is shown on the manage reports page and details page | 
+**Labels** | Pointer to [**[]ReportV1Label**](ReportV1Label.md) | A series of Labels repo compatible Labels | [optional] 
+**Name** | **string** | should be a short description of your indicator. Consider names like \&quot;API Availability\&quot; | 
+**ReportDefinition** | [**ReportV1ReportDefinitionSloList**](ReportV1ReportDefinitionSloList.md) | Defines what SLOs are in a report Currently supports: SLOList | 
 **TimeSpan** | **string** |  | 
-**Uuid** | **string** |  | 
+**Uuid** | **string** | A unique, random identifier. This value will also be the name of the resource stored in the API server. Must be set for a PUT. | 
 
 ## Methods
 

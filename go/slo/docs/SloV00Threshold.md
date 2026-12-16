@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Operator** | **string** |  | 
-**Value** | **float64** |  | 
+**Operator** | **string** | Operator to define the threshold condition for the SLO. Example usage: - For success thresholds: use \&quot;&lt; 1.5\&quot; to ensure response times remain below 1.5 seconds. - For failure thresholds: use \&quot;&gt; 80%\&quot; to alert when memory usage exceeds 80%. | 
+**Value** | **float64** | the threshold to compare the calculated expression against | 
 
 ## Methods
 

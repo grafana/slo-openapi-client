@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AllowedActions** | Pointer to **[]string** |  | [optional] 
-**CreationTimestamp** | **int64** |  | 
+**AllowedActions** | Pointer to **[]string** | describes the allowed actions on a SLO (read, write) | [optional] 
+**CreationTimestamp** | **int64** | Creation timestamp in Unix Milliseconds | 
 **DrillDownDashboardRef** | Pointer to [**SloV00DashboardRef**](SloV00DashboardRef.md) |  | [optional] 
-**MaintenanceEvents** | Pointer to [**[]SloV00MaintenanceEvent**](SloV00MaintenanceEvent.md) |  | [optional] 
-**ParsesAsRatio** | Pointer to **bool** |  | [optional] 
-**Provenance** | Pointer to **string** |  | [optional] 
-**SourceDatasource** | Pointer to [**SloV00DestinationDatasource**](SloV00DestinationDatasource.md) |  | [optional] 
-**Status** | Pointer to [**SloV00Status**](SloV00Status.md) |  | [optional] 
+**MaintenanceEvents** | Pointer to [**[]SloV00MaintenanceEvent**](SloV00MaintenanceEvent.md) | Maintenance windows currently associated with this SLO. Sorted by name for stable ordering. Empty or absent when no windows are associated. | [optional] 
+**ParsesAsRatio** | Pointer to **bool** | indicates if the SLO parses as a Ratio query | [optional] 
+**Provenance** | Pointer to **string** | describes the provenance of the creation request, used to indicate As-Code created SLOs | [optional] 
+**SourceDatasource** | Pointer to [**SloV00DestinationDatasource**](SloV00DestinationDatasource.md) | The datasource from which the metrics are sourced, for BigTent SLOs this can be different from the destinationDatasource For Mimir SLOs, this will be the same as the destinationDatasource | [optional] 
+**Status** | Pointer to [**SloV00Status**](SloV00Status.md) | The creation, update, or deletion status of the SLO subresources. The possible values are: - creating: The SLO is being created. - created: The SLO has been created. - updating: The SLO is being updated. - updated: The SLO has been updated. - deleting: The SLO is being deleted. - unknown: The SLO state could not be determined. - error: The SLO has encountered an error during creation, update, or deletion.  The error message will be in the status message. | [optional] 
 
 ## Methods
 

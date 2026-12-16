@@ -20,12 +20,17 @@ var _ MappedNullable = &ReportV1Report{}
 
 // ReportV1Report struct for ReportV1Report
 type ReportV1Report struct {
-	Description      string                          `json:"description"`
-	Labels           []ReportV1Label                 `json:"labels,omitempty"`
-	Name             string                          `json:"name"`
+	// is a free-text field that can provide more context to a Report. It is shown on the manage reports page and details page
+	Description string `json:"description"`
+	// A series of Labels repo compatible Labels
+	Labels []ReportV1Label `json:"labels,omitempty"`
+	// should be a short description of your indicator. Consider names like \"API Availability\"
+	Name string `json:"name"`
+	// Defines what SLOs are in a report Currently supports: SLOList
 	ReportDefinition ReportV1ReportDefinitionSloList `json:"reportDefinition"`
 	TimeSpan         string                          `json:"timeSpan"`
-	Uuid             string                          `json:"uuid"`
+	// A unique, random identifier. This value will also be the name of the resource stored in the API server. Must be set for a PUT.
+	Uuid string `json:"uuid"`
 }
 
 type _ReportV1Report ReportV1Report

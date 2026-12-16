@@ -20,8 +20,10 @@ var _ MappedNullable = &SloV00Objective{}
 
 // SloV00Objective struct for SloV00Objective
 type SloV00Objective struct {
-	Value  float64 `json:"value"`
-	Window string  `json:"window"`
+	// is a value between 0 and 1 if the value of the query's output is above the objective, the SLO is met.
+	Value float64 `json:"value"`
+	// is a Prometheus-parsable time duration string like 24h, 60m. This is the time window the objective is measured over.
+	Window string `json:"window"`
 }
 
 type _SloV00Objective SloV00Objective

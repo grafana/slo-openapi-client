@@ -5,9 +5,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Annotations** | Pointer to [**[]SloV00Label**](SloV00Label.md) |  | [optional] 
-**Enrichments** | Pointer to [**[]SloV00AlertEnrichment**](SloV00AlertEnrichment.md) |  | [optional] 
+**Enrichments** | Pointer to [**[]SloV00AlertEnrichment**](SloV00AlertEnrichment.md) | Enrichments to apply when this burn rate alert fires. | [optional] 
 **Labels** | Pointer to [**[]SloV00Label**](SloV00Label.md) |  | [optional] 
-**NotificationSettings** | Pointer to [**SloV00NotificationSettings**](SloV00NotificationSettings.md) |  | [optional] 
+**NotificationSettings** | Pointer to [**SloV00NotificationSettings**](SloV00NotificationSettings.md) | Where notifications for this burn rate alert are sent. Only applied when the Grafana instance&#39;s alertingSystem is \&quot;grafana\&quot;. | [optional] 
 
 ## Methods
 

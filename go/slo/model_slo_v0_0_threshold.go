@@ -20,8 +20,10 @@ var _ MappedNullable = &SloV00Threshold{}
 
 // SloV00Threshold struct for SloV00Threshold
 type SloV00Threshold struct {
-	Operator string  `json:"operator"`
-	Value    float64 `json:"value"`
+	// Operator to define the threshold condition for the SLO. Example usage: - For success thresholds: use \"< 1.5\" to ensure response times remain below 1.5 seconds. - For failure thresholds: use \"> 80%\" to alert when memory usage exceeds 80%.
+	Operator string `json:"operator"`
+	// the threshold to compare the calculated expression against
+	Value float64 `json:"value"`
 }
 
 type _SloV00Threshold SloV00Threshold

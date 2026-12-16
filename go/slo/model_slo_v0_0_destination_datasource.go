@@ -19,8 +19,10 @@ var _ MappedNullable = &SloV00DestinationDatasource{}
 
 // SloV00DestinationDatasource struct for SloV00DestinationDatasource
 type SloV00DestinationDatasource struct {
+	// type of the datasource, if not present should default to mimir
 	Type *string `json:"type,omitempty"`
-	Uid  *string `json:"uid,omitempty"`
+	// UID of the datasource, if not present should default to the plugin's configured default datasource
+	Uid *string `json:"uid,omitempty"`
 }
 
 // NewSloV00DestinationDatasource instantiates a new SloV00DestinationDatasource object

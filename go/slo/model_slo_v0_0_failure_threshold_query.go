@@ -20,10 +20,11 @@ var _ MappedNullable = &SloV00FailureThresholdQuery{}
 
 // SloV00FailureThresholdQuery struct for SloV00FailureThresholdQuery
 type SloV00FailureThresholdQuery struct {
-	FailureThresholdExpression string          `json:"failureThresholdExpression"`
-	GroupByLabels              []string        `json:"groupByLabels,omitempty"`
-	SourceDatasourceUid        *string         `json:"sourceDatasourceUid,omitempty"`
-	Threshold                  SloV00Threshold `json:"threshold"`
+	FailureThresholdExpression string   `json:"failureThresholdExpression"`
+	GroupByLabels              []string `json:"groupByLabels,omitempty"`
+	// datasourceUid the SLI query runs against, when unset fallback to `spec.destinationDatasource.uid`
+	SourceDatasourceUid *string         `json:"sourceDatasourceUid,omitempty"`
+	Threshold           SloV00Threshold `json:"threshold"`
 }
 
 type _SloV00FailureThresholdQuery SloV00FailureThresholdQuery

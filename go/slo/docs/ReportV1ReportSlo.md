@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**SloUuid** | **string** |  | 
+**SloUuid** | **string** | The SLO Uuid for retrieving a SLO object &amp; SLI queries | 
 
 ## Methods
 
