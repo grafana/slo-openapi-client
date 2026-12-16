@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**MinFailures** | Pointer to **int64** |  | [optional] 
+**MinFailures** | Pointer to **int64** | The number of failures required before an alert will trigger. This can be used to reduce noisiness in alerting for lower-traffic systems. For Ratio queries, the failure count is totalMetric - successMetric For Freeform queries that can be parsed as a ratio of counters, the failure count is denominator - numerator Setting 0 and leaving this unset have the same effect. | [optional] 
 
 ## Methods
 

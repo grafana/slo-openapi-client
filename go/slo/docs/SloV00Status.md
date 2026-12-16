@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Message** | Pointer to **string** |  | [optional] 
+**Message** | Pointer to **string** | Only present if type &#x3D;&#x3D; \&quot;error\&quot; | [optional] 
 **Type** | **string** |  | 
 
 ## Methods

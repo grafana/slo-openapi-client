@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Uid** | Pointer to **string** |  | [optional] 
+**Uid** | Pointer to **string** | optional field - UID of the folder the SLO is associated to | [optional] 
 
 ## Methods
 

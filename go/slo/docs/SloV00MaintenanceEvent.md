@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**EndTimeIso8601** | Pointer to **string** |  | [optional] 
-**Name** | **string** |  | 
-**StartTimeIso8601** | **string** |  | 
+**EndTimeIso8601** | Pointer to **string** | End of the maintenance window, RFC 3339 / ISO 8601. Absent for open-ended windows. | [optional] 
+**Name** | **string** | Name of the MaintenanceEvent resource that targets this SLO. | 
+**StartTimeIso8601** | **string** | Start of the maintenance window, RFC 3339 / ISO 8601. | 
 
 ## Methods
 

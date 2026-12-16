@@ -20,7 +20,8 @@ var _ MappedNullable = &SloV00FreeformQuery{}
 
 // SloV00FreeformQuery struct for SloV00FreeformQuery
 type SloV00FreeformQuery struct {
-	Query               string  `json:"query"`
+	Query string `json:"query"`
+	// datasourceUid the SLI query runs against, when unset fallback to `spec.destinationDatasource.uid`
 	SourceDatasourceUid *string `json:"sourceDatasourceUid,omitempty"`
 }
 

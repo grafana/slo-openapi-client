@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **GroupByLabels** | Pointer to **[]string** |  | [optional] 
-**SourceDatasourceUid** | Pointer to **string** |  | [optional] 
+**SourceDatasourceUid** | Pointer to **string** | datasourceUid the SLI query runs against, when unset fallback to &#x60;spec.destinationDatasource.uid&#x60; | [optional] 
 **SuccessMetric** | [**SloV00MetricDef**](SloV00MetricDef.md) |  | 
 **TotalMetric** | [**SloV00MetricDef**](SloV00MetricDef.md) |  | 
 

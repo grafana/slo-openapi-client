@@ -116,6 +116,7 @@ Class | Method | HTTP request | Description
  - [SloV00Label](docs/SloV00Label.md)
  - [SloV00MaintenanceEvent](docs/SloV00MaintenanceEvent.md)
  - [SloV00MetricDef](docs/SloV00MetricDef.md)
+ - [SloV00NotificationSettings](docs/SloV00NotificationSettings.md)
  - [SloV00Objective](docs/SloV00Objective.md)
  - [SloV00Query](docs/SloV00Query.md)
  - [SloV00RatioQuery](docs/SloV00RatioQuery.md)

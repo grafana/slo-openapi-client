@@ -20,14 +20,21 @@ var _ MappedNullable = &SloV00ReadOnly{}
 
 // SloV00ReadOnly struct for SloV00ReadOnly
 type SloV00ReadOnly struct {
-	AllowedActions        []string                     `json:"allowedActions,omitempty"`
-	CreationTimestamp     int64                        `json:"creationTimestamp"`
-	DrillDownDashboardRef *SloV00DashboardRef          `json:"drillDownDashboardRef,omitempty"`
-	MaintenanceEvents     []SloV00MaintenanceEvent     `json:"maintenanceEvents,omitempty"`
-	ParsesAsRatio         *bool                        `json:"parsesAsRatio,omitempty"`
-	Provenance            *string                      `json:"provenance,omitempty"`
-	SourceDatasource      *SloV00DestinationDatasource `json:"sourceDatasource,omitempty"`
-	Status                *SloV00Status                `json:"status,omitempty"`
+	// describes the allowed actions on a SLO (read, write)
+	AllowedActions []string `json:"allowedActions,omitempty"`
+	// Creation timestamp in Unix Milliseconds
+	CreationTimestamp     int64               `json:"creationTimestamp"`
+	DrillDownDashboardRef *SloV00DashboardRef `json:"drillDownDashboardRef,omitempty"`
+	// Maintenance windows currently associated with this SLO. Sorted by name for stable ordering. Empty or absent when no windows are associated.
+	MaintenanceEvents []SloV00MaintenanceEvent `json:"maintenanceEvents,omitempty"`
+	// indicates if the SLO parses as a Ratio query
+	ParsesAsRatio *bool `json:"parsesAsRatio,omitempty"`
+	// describes the provenance of the creation request, used to indicate As-Code created SLOs
+	Provenance *string `json:"provenance,omitempty"`
+	// The datasource from which the metrics are sourced, for BigTent SLOs this can be different from the destinationDatasource For Mimir SLOs, this will be the same as the destinationDatasource
+	SourceDatasource *SloV00DestinationDatasource `json:"sourceDatasource,omitempty"`
+	// The creation, update, or deletion status of the SLO subresources. The possible values are: - creating: The SLO is being created. - created: The SLO has been created. - updating: The SLO is being updated. - updated: The SLO has been updated. - deleting: The SLO is being deleted. - unknown: The SLO state could not be determined. - error: The SLO has encountered an error during creation, update, or deletion.  The error message will be in the status message.
+	Status *SloV00Status `json:"status,omitempty"`
 }
 
 type _SloV00ReadOnly SloV00ReadOnly

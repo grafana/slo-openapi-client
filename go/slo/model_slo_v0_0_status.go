@@ -20,6 +20,7 @@ var _ MappedNullable = &SloV00Status{}
 
 // SloV00Status struct for SloV00Status
 type SloV00Status struct {
+	// Only present if type == \"error\"
 	Message *string `json:"message,omitempty"`
 	Type    string  `json:"type"`
 }
